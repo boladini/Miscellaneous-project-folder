@@ -162,6 +162,11 @@ def main() -> int:
     ap.add_argument("--limit-per-feed", type=int, default=8)
     ap.add_argument("--only", default="", help="comma-separated source ids to restrict to")
     ap.add_argument("--no-discover", action="store_true", help="disable feed auto-discovery")
+    ap.add_argument(
+        "--persist",
+        action="store_true",
+        help="write rediscovered feed URLs and per-feed health back into sources.json",
+    )
     args = ap.parse_args()
 
     data = lib.load_json(lib.SOURCES_JSON)
@@ -182,11 +187,15 @@ def main() -> int:
         if src.get("feed_url") is None and (args.no_discover or not src.get("site_url")):
             continue
         entries = fetch_source(src, discover=not args.no_discover)
+        health = src.setdefault("feed_health", {"last_ok": None, "consecutive_fails": 0})
         if not entries:
             stats["feeds_empty"] += 1
-            log(f"[empty] {src['id']}")
+            health["consecutive_fails"] = int(health.get("consecutive_fails", 0)) + 1
+            log(f"[empty] {src['id']} (consecutive fails: {health['consecutive_fails']})")
             continue
         stats["feeds_ok"] += 1
+        health["last_ok"] = lib.today_str()
+        health["consecutive_fails"] = 0
         kept_here = 0
         for e in sorted(entries, key=lambda x: (x["_published_dt"] is not None, x["_published_dt"] or datetime.min.replace(tzinfo=timezone.utc)), reverse=True):
             if kept_here >= args.limit_per_feed:
@@ -229,6 +238,10 @@ def main() -> int:
         "candidates": candidates,
     }
     lib.save_json(args.out, out)
+    if args.persist:
+        data["updated"] = lib.today_str()
+        lib.save_json(lib.SOURCES_JSON, data)
+        log(f"Persisted feed URLs and health to {lib.SOURCES_JSON}")
     log(
         f"Wrote {stats['kept']} candidates from {stats['feeds_ok']} feeds "
         f"({stats['feeds_empty']} empty/unreachable) -> {args.out}"

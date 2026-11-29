@@ -53,6 +53,32 @@ def build_index() -> dict:
     return index
 
 
+def adopt_source(art: dict, sources: dict, by_id: dict) -> dict:
+    """Add the outlet of a liked discovered article to sources.json and return it."""
+    name = art.get("source") or "Unknown source"
+    sid = lib.slugify(name)
+    if sid in by_id:
+        return by_id[sid]
+    m = re.match(r"(https?://[^/]+)", art.get("url") or "")
+    domains = art.get("domains") or ([art.get("domain")] if art.get("domain") else [])
+    src = {
+        "id": sid,
+        "name": name,
+        "author": art.get("author") or "Various",
+        "domain": domains[0] if domains else "cross-domain",
+        "priority": "MEDIUM",
+        "site_url": m.group(1) if m else None,
+        "feed_url": None,  # fetch_feeds.py --persist rediscovers it from site_url
+        "subscribed": False,
+        "discovered": True,
+        "weight": 1.0,
+        "notes": f"Adopted {lib.today_str()} after feedback on '{art.get('title', '')}'.",
+    }
+    sources.setdefault("sources", []).append(src)
+    by_id[sid] = src
+    return src
+
+
 def parse_inbox(text: str):
     pending = text.split(MARKER, 1)[1] if MARKER in text else text
     pending = HTML_COMMENT_RE.sub("", pending)
@@ -102,11 +128,32 @@ def main() -> int:
             unresolved.append(raw)
             log(f"[unresolved] {signal} {token} — no matching article id/url found.")
             continue
-        src = by_id.get(art.get("source_id"))
-        if not src:
+        src = by_id.get(art.get("source_id")) if art.get("source_id") else None
+        if not src and art.get("source_id"):
             unresolved.append(raw)
             log(f"[unresolved] {signal} {token} — source '{art.get('source_id')}' not in sources.json.")
             continue
+        if not src:
+            # A discovered (non-subscribed) piece. STAR/MORE adopts its outlet as a new
+            # source so future runs watch it; SKIP is logged with no weight to change.
+            if signal == "SKIP":
+                feedback["processed"].append(
+                    {
+                        "time": lib.now_iso(),
+                        "signal": signal,
+                        "article_id": art.get("id"),
+                        "article_title": art.get("title"),
+                        "source_id": None,
+                        "source": art.get("source"),
+                        "note": "discovered piece; no source weight to lower",
+                    }
+                )
+                applied += 1
+                resolved_raw.append(raw)
+                log(f"[SKIP] {art.get('title','?')[:60]} (discovered; logged only)")
+                continue
+            src = adopt_source(art, sources, by_id)
+            log(f"[adopted] new source '{src['id']}' from discovered article")
         before = float(src.get("weight", 1.0))
         after = round(min(CLAMP_HI, max(CLAMP_LO, before + DELTAS[signal])), 3)
         src["weight"] = after
