@@ -1,0 +1,109 @@
+{
+  "skills": {
+    "decision-ripples": {
+      "commit": "725ac18841eeb616d620f02e3fbf2f7f9a9914b0",
+      "computedHash": "8112a77d59b0db6c7a74a4635c6d2541235cd52b653a3074853326c3589da1b8",
+      "installMode": "copy",
+      "skillPath": "skills/decision-ripples/SKILL.md",
+      "source": "Neeeophytee/last-1-year",
+      "sourceType": "github"
+    },
+    "future-letter": {
+      "commit": "725ac18841eeb616d620f02e3fbf2f7f9a9914b0",
+      "computedHash": "3a1f05d028ff4d83ba1bdb9028ee56ed9f30ffec7d8a422b9b81bc2a3961db3f",
+      "installMode": "copy",
+      "skillPath": "skills/future-letter/SKILL.md",
+      "source": "Neeeophytee/last-1-year",
+      "sourceType": "github"
+    },
+    "last-1-year": {
+      "commit": "725ac18841eeb616d620f02e3fbf2f7f9a9914b0",
+      "computedHash": "e627fbeb60825e7fa0787b5c2d7f4d2b5a44e0c5d3d7bd8fd2c5007395b83e74",
+      "installMode": "copy",
+      "skillPath": "skills/last-1-year/SKILL.md",
+      "source": "Neeeophytee/last-1-year",
+      "sourceType": "github"
+    },
+    "people-who-helped": {
+      "commit": "725ac18841eeb616d620f02e3fbf2f7f9a9914b0",
+      "computedHash": "01483f79f6bc1d027476f323daa672e50c40fc694af2703d787eb7c30ed4a869",
+      "installMode": "copy",
+      "skillPath": "skills/people-who-helped/SKILL.md",
+      "source": "Neeeophytee/last-1-year",
+      "sourceType": "github"
+    },
+    "quiet-wins": {
+      "commit": "725ac18841eeb616d620f02e3fbf2f7f9a9914b0",
+      "computedHash": "a96c6c86f58b0b823766ffd9c69807d2427243c8a44d6215ee957e453e956dad",
+      "installMode": "copy",
+      "skillPath": "skills/quiet-wins/SKILL.md",
+      "source": "Neeeophytee/last-1-year",
+      "sourceType": "github"
+    },
+    "recurring-patterns": {
+      "commit": "725ac18841eeb616d620f02e3fbf2f7f9a9914b0",
+      "computedHash": "22bb277393a1ff210fada77b1481746d5bcd69b5064bb62071ab9881c4b340ef",
+      "installMode": "copy",
+      "skillPath": "skills/recurring-patterns/SKILL.md",
+      "source": "Neeeophytee/last-1-year",
+      "sourceType": "github"
+    },
+    "review-coverage": {
+      "commit": "725ac18841eeb616d620f02e3fbf2f7f9a9914b0",
+      "computedHash": "16c90c906596e6fa153fba74b0739ee7116c7de138a7c64e3becf749b080b7b7",
+      "installMode": "copy",
+      "skillPath": "skills/review-coverage/SKILL.md",
+      "source": "Neeeophytee/last-1-year",
+      "sourceType": "github"
+    },
+    "thinking-shifts": {
+      "commit": "725ac18841eeb616d620f02e3fbf2f7f9a9914b0",
+      "computedHash": "ed1651e5acaf04da07cc894f4a076e264608024b0938244b1b36bd909c79ca87",
+      "installMode": "copy",
+      "skillPath": "skills/thinking-shifts/SKILL.md",
+      "source": "Neeeophytee/last-1-year",
+      "sourceType": "github"
+    },
+    "time-audit": {
+      "commit": "725ac18841eeb616d620f02e3fbf2f7f9a9914b0",
+      "computedHash": "353387ebc041441298c2e323902e917c245740259f415749e30e7f79ea6fb82d",
+      "installMode": "copy",
+      "skillPath": "skills/time-audit/SKILL.md",
+      "source": "Neeeophytee/last-1-year",
+      "sourceType": "github"
+    },
+    "unfinished-projects": {
+      "commit": "725ac18841eeb616d620f02e3fbf2f7f9a9914b0",
+      "computedHash": "c75dd41e6e35682f6360fff61b84d66668df967dbca1f503375c42e8cf24b70e",
+      "installMode": "copy",
+      "skillPath": "skills/unfinished-projects/SKILL.md",
+      "source": "Neeeophytee/last-1-year",
+      "sourceType": "github"
+    },
+    "year-dashboard": {
+      "commit": "725ac18841eeb616d620f02e3fbf2f7f9a9914b0",
+      "computedHash": "dfc3b68b74e264afaedbf099aae63b65118de72294211ddcee1d4d46d3517f1b",
+      "installMode": "copy",
+      "skillPath": "skills/year-dashboard/SKILL.md",
+      "source": "Neeeophytee/last-1-year",
+      "sourceType": "github"
+    },
+    "year-over-year": {
+      "commit": "725ac18841eeb616d620f02e3fbf2f7f9a9914b0",
+      "computedHash": "3b85b1c3f33f2b4044219f0414092838b1b5aacb75226344c28b89f87617f848",
+      "installMode": "copy",
+      "skillPath": "skills/year-over-year/SKILL.md",
+      "source": "Neeeophytee/last-1-year",
+      "sourceType": "github"
+    },
+    "year-timeline": {
+      "commit": "725ac18841eeb616d620f02e3fbf2f7f9a9914b0",
+      "computedHash": "0cad9b19e060c85d60c179a2bd9536c8f18282b549861f641956e58afbbadbc8",
+      "installMode": "copy",
+      "skillPath": "skills/year-timeline/SKILL.md",
+      "source": "Neeeophytee/last-1-year",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
